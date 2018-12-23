@@ -46,3 +46,60 @@ WHERE code IN ('000240.KS', '090435.KS')
 GROUP BY code
 ) as a
 ```
+
+* py_box_plot_chart 
+<br/>
+```
+SELECT home_project.py_box_plot_chart(Y, 
+    'Stock Price', 
+    legend, 
+    NULL,
+    1.5,
+    opt) chart
+FROM (
+SELECT string_agg(s_close::text, ',' order by s_date) Y,
+    string_agg(code, ',' order by s_date) legend,
+    '{
+    "style":"seaborn-notebook", 
+    "fig": {"x_size": 12, "y_size": 6}, 
+    "legend":{"loc":"upper right"},
+    "axes":{"vertical":"true",  
+            "marker":"+"}, 
+    "color":{"pallete":["#173F5F", "#20639B", "#3CAEA3", "#F6D55C", "#ED553B"]},
+    "x_axis":{"rotation":0, 
+            "fontsize":12},
+    "box":{"boxes":{"color":"black"}, 
+            "whiskers":{"color":"black"}, 
+            "fliers":{"color":"black"}}
+    }' opt
+FROM stock.price
+WHERE code IN ('090435.KS', '078520.KS', '095570.KS')
+    AND s_date >= '2017-11-01' AND s_date < '2017-12-01'
+) as a;
+```
+
+* py_bar_plot_chart
+<br/>
+```
+SELECT home_project.py_bar_chart(X, Y, 
+    'Stock Price', 
+    legend, 
+    NULL,
+    opt) chart
+FROM (
+SELECT 
+	string_agg((s_date - '2017-01-01'::date)::text, ',' order by s_date) X,
+	string_agg(s_close::text, ',' order by s_date) Y,
+    string_agg(code, ',' order by s_date) legend,
+    '{
+    "style":"bmh", 
+    "fig": {"x_size": 12, "y_size": 6}, 
+    "legend":{"loc":"upper right"},
+    "axes":{"format":"o-","alpha":0.7, "markerisze":5, "barwidth":0.2}, 
+    "color":{"map":"viridis"}
+    }' opt
+FROM stock.price
+WHERE code IN ('090435.KS', '078520.KS', '095570.KS')
+    AND s_date >= '2017-11-01' AND s_date < '2017-12-01'
+) as a;
+```
