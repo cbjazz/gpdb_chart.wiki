@@ -25,7 +25,6 @@ WHERE code = '090435.KS'
 
 * py_ma_band_plot_chart 
 <br/>
-
 ```sql
 SELECT home_project.py_ma_band_plot_chart(X, Y, title, 20, 2.0, opt)
 FROM (
