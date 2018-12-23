@@ -49,7 +49,7 @@ GROUP BY code
 
 * py_box_plot_chart 
 <br/>
-```
+```sql
 SELECT home_project.py_box_plot_chart(Y, 
     'Stock Price', 
     legend, 
@@ -80,7 +80,7 @@ WHERE code IN ('090435.KS', '078520.KS', '095570.KS')
 
 * py_bar_plot_chart
 <br/>
-```
+```sql
 SELECT home_project.py_bar_chart(X, Y, 
     'Stock Price', 
     legend, 
